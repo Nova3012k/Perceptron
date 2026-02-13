@@ -17,27 +17,30 @@ public abstract class PerceptronBase {
     }
 
     // Cálculo de la Suma Ponderada (z)
+    // Fórmula: z = (x1 * w1) + (x2 * w2) + b
     protected double calcularSumaPonderada(double[] entradas) {
-        double suma = bias;
-        for (int i = 0; i < pesos.length; i++) {
-            suma += entradas[i] * pesos[i];
-        }
-        return suma;
+
+        double x1 = entradas[0];
+        double w1 = pesos[0];
+
+        double x2 = entradas[1];
+        double w2 = pesos[1];
+
+        double z = (x1 * w1) + (x2 * w2) + bias;
+
+        return z;
     }
 
-    //Metodo de prediccion
     public int predecir(double[] entradas) {
         double z = calcularSumaPonderada(entradas);
         return funcionActivacion(z);
     }
 
-    //metodo abstractp
     public abstract void entrenar(double[][] entradas, int[] salidasEsperadas, int epocas);
 
     public void imprimirResultados(double[][] entradas, String nombreCompuerta) {
         System.out.println("=================================================");
         System.out.println("RESULTADOS FINALES PARA: " + this.getClass().getSimpleName());
-        System.out.println("Objetivo: Aprender compuerta " + nombreCompuerta);
         System.out.println("-------------------------------------------------");
         System.out.printf("Peso w1 óptimo: %.4f%n", pesos[0]);
         System.out.printf("Peso w2 óptimo: %.4f%n", pesos[1]);
@@ -50,9 +53,10 @@ public abstract class PerceptronBase {
             int activacion = funcionActivacion(suma);
 
             System.out.printf("Patrón [%.0f, %.0f]:%n", entrada[0], entrada[1]);
-            System.out.printf("   1. Suma Ponderada (z) = (%.4f * %.0f) + (%.4f * %.0f) + %.4f = %.4f%n",
+            // Ajustamos también la impresión para que coincida con la lógica visual
+            System.out.printf("   1. Suma (z) = (%.4f * %.0f) + (%.4f * %.0f) + %.4f = %.4f%n",
                     pesos[0], entrada[0], pesos[1], entrada[1], bias, suma);
-            System.out.printf("   2. Activación f(z)    = %s (z >= 0 ? 1 : 0) -> Salida: %d%n",
+            System.out.printf("   2. Activación = %s (z >= 0 ? 1 : 0) -> Salida: %d%n",
                     (suma >= 0 ? "TRUE" : "FALSE"), activacion);
             System.out.println("   -------------------");
         }

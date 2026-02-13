@@ -5,23 +5,22 @@ public class Main {
         double[][] inputsAND = { {0,0}, {0,1}, {1,0}, {1,1} };
         int[] targetsAND = { 0, 0, 0, 1 };
 
-        // Tabla de verdad OR (Entradas y Salidas esperadas)
-        double[][] inputsOR = { {0,0}, {0,1}, {1,0}, {1,1} };
-        int[] targetsOR = { 0, 1, 1, 1 };
+        // --- PRUEBA 1: Perceptrón Simple (Sin Tasa) -> Compuerta AND ---
+        System.out.println("=================================================");
+        System.out.println("PRUEBA 1: Perceptrón Simple -> AND");
 
-        // --- PRUEBA 1: Perceptrón Simple (Compuerta AND) ---
-        System.out.println("INICIANDO PRUEBA 1: Perceptrón Simple -> AND");
         PerceptronSimple pSimple = new PerceptronSimple(2);
-        // Entrenamos por 10 épocas
         pSimple.entrenar(inputsAND, targetsAND, 10);
-        pSimple.imprimirResultados(inputsAND, "AND");
 
-        // --- PRUEBA 2: Perceptrón con Tasa de Aprendizaje (Compuerta OR) ---
-        System.out.println("INICIANDO PRUEBA 2: Perceptrón con Tasa -> OR");
-        // Usamos una tasa de 0.1
+        pSimple.imprimirResultados(inputsAND, "AND (Versión Simple)");
+
+        // --- PRUEBA 2: Perceptrón con Tasa de Aprendizaje -> Compuerta AND ---
+        System.out.println("=================================================");
+        System.out.println("PRUEBA 2: Perceptrón con Tasa -> AND");
+
         PerceptronConTasa pTasa = new PerceptronConTasa(2, 0.1);
-        // Entrenamos por 20 épocas
-        pTasa.entrenar(inputsOR, targetsOR, 20);
-        pTasa.imprimirResultados(inputsOR, "OR");
+        pTasa.entrenar(inputsAND, targetsAND, 20);
+
+        pTasa.imprimirResultados(inputsAND, "AND (Versión con Tasa 0.1)");
     }
 }
